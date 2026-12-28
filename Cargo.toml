@@ -1,0 +1,32 @@
+[package]
+name = "ansible-vault-gui"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+aes = { version = "0.9.4", features = ["zeroize"] }
+ctr = { version = "0.10.1", features = ["zeroize"] }
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "system_fonts", "wayland", "wgpu", "x11"] }
+getrandom = "0.4.4"
+hmac = { version = "0.13.0", features = ["zeroize"] }
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+rfd = "0.18.0"
+saphyr-parser = "0.4.1"
+sha2 = { version = "0.11.3", default-features = false, features = ["zeroize"] }
+tempfile = "3.27.0"
+# Not used directly. GNOME on Wayland draws no title bar, and without this feature winit
+# falls back to a bare one that has no title and shows a filled square as close button.
+winit = { version = "0.30.13", default-features = false, features = ["wayland-csd-adwaita"] }
+zeroize = "1.9.2"
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["wgpu", "snapshot", "eframe"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(verus_only)"] }
+
+# Key derivation is slow without optimization. Its generic code compiles as part of this crate.
+[profile.dev.package]
+ansible-vault-gui.opt-level = 2
+sha2.opt-level = 2

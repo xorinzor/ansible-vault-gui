@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ansible Vault
+Comment=Encrypt and decrypt Ansible Vault files and YAML values
+Exec=ansible-vault-gui %F
+Icon=ansible-vault-gui
+Terminal=false
+Categories=Development;
+Keywords=ansible;vault;encrypt;decrypt;yaml;secret;
+StartupWMClass=ansible-vault-gui
